@@ -5,50 +5,78 @@ const CONFIG = {
 
 (() => {
   const root = document.documentElement;
-  const scroller = document.getElementById("scroller");
-  const screens = [...document.querySelectorAll(".screen")];
-  const dots = [...document.querySelectorAll(".dots button")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp01 = (n) => Math.max(0, Math.min(1, n));
 
   // Game name (single swap point)
   document.querySelectorAll("[data-game-name]").forEach((el) => (el.textContent = CONFIG.GAME_NAME));
 
-  // Stagger reveal order inside each section
-  screens.forEach((s) => s.querySelectorAll(".rise").forEach((el, i) => el.style.setProperty("--i", i)));
-
-  // Reveal on enter + current dot
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("in");
-        const idx = screens.indexOf(e.target);
-        dots.forEach((d, i) => d.setAttribute("aria-current", String(i === idx)));
-      }
-    });
-  }, { root: scroller, threshold: 0.55 });
-  screens.forEach((s) => io.observe(s));
-
-  // Navigation: dots, cue, keyboard
-  const go = (i) => {
-    i = Math.max(0, Math.min(screens.length - 1, i));
-    screens[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
-  const current = () => Math.round(scroller.scrollTop / scroller.clientHeight);
-  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
-  addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea")) return;
-    if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current() + 1); }
-    if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(current() - 1); }
+  // Staggered reveal on enter
+  document.querySelectorAll("section, .vera-intro, .cards, .talk-grid, .world-head").forEach((group) => {
+    group.querySelectorAll(":scope > .rise, :scope > * > .rise").forEach((el, i) => el.style.setProperty("--i", i % 6));
   });
-  scroller.focus({ preventScroll: true });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".rise").forEach((el) => io.observe(el));
 
-  // Pointer parallax (eased) and scroll progress
+  // Statement: words light up as you scroll through it
+  const statement = document.getElementById("statement");
+  let words = [];
+  if (statement) {
+    const wrap = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.append(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrap(n);
+      });
+    };
+    wrap(statement);
+    words = [...statement.querySelectorAll(".w")];
+  }
+
+  // Scroll-linked effects (one rAF-throttled handler)
+  const vera = document.getElementById("vera");
+  const world = document.querySelector(".world-shot");
+  let ticking = false;
+  const onScroll = () => {
+    const vh = innerHeight, y = scrollY;
+    root.style.setProperty("--sy", y.toFixed(0));
+    if (words.length) {
+      const r = statement.getBoundingClientRect();
+      const p = clamp01((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", reduce || i < n));
+    }
+    if (vera && !reduce) {
+      const r = vera.getBoundingClientRect();
+      const p = clamp01((vh - r.top) / (r.height + vh));
+      root.style.setProperty("--shift", ((0.5 - p) * 140).toFixed(1) + "px");
+    }
+    if (world && !reduce) {
+      const r = world.getBoundingClientRect();
+      root.style.setProperty("--wp", clamp01((vh - r.top) / (r.height + vh)).toFixed(3));
+    }
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  // Pointer / tilt parallax on the hero
   if (!reduce) {
+    const hero = document.querySelector(".hero");
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
     const tick = () => {
       x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      root.style.setProperty("--px", x.toFixed(3));
-      root.style.setProperty("--py", y.toFixed(3));
+      hero.style.setProperty("--px", x.toFixed(3));
+      hero.style.setProperty("--py", y.toFixed(3));
       raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -60,21 +88,6 @@ const CONFIG = {
       if (e.gamma == null) return;
       tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); kick();
     }, { passive: true });
-
-    scroller.addEventListener("scroll", () => {
-      root.style.setProperty("--sp", (scroller.scrollTop / scroller.clientHeight).toFixed(3));
-    }, { passive: true });
-
-    // Tile tilt
-    document.querySelectorAll(".tile").forEach((t) => {
-      t.addEventListener("pointermove", (e) => {
-        if (e.pointerType === "touch") return;
-        const r = t.getBoundingClientRect();
-        t.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2) + "deg");
-        t.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(2) + "deg");
-      });
-      t.addEventListener("pointerleave", () => { t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); });
-    });
   }
 
   // Contact form (Web3Forms relay: the recipient address never appears on the page)

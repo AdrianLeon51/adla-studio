@@ -1,11 +1,27 @@
 # ADLA Studio website
 
-Static site (no build, no dependencies) for GitHub Pages. Dark "spatial glass" design: translucent layers, depth, soft shadows, **no borders or outlines anywhere**.
+Static site (no build, no dependencies) for GitHub Pages. Ink-navy, peach accent, Jost italic display type, floating low-poly art from the game. **No borders, outlines or hairlines anywhere**: depth comes from layering, tint, soft shadow and parallax.
 
 ## Edit
 - Copy: `index.html`. Styling: `css/style.css`. Behaviour: `js/main.js`.
-- **Rename the game:** change `GAME_NAME` in `js/main.js`, then update the `<title>`, `description` and `og:` tags in `index.html` and the `alt` text of the hero image.
-- **Hero image:** replace `assets/vera-hero.jpg` (16:9, ~1600px wide) and `assets/og.jpg` (1200x630). The same image is also used as the blurred backdrop.
+- **Rename the game:** change `GAME_NAME` in `js/main.js`, then the `<title>`, `description` and `og:` tags and the Vera card `alt` text in `index.html`.
+- Fonts: Jost (SIL OFL, see `assets/fonts/LICENSE-Jost-OFL.txt`), self-hosted.
+
+## Art (`assets/art/`)
+| File | What | How it was made |
+| --- | --- | --- |
+| `island.webp`, `frags.webp` | hero island (City cut into a floating island) and its floating rocks, same canvas so they parallax separately | `tools/render/island.py` |
+| `taro.webp` | Taro portrait, transparent | `tools/render/portraits.py` |
+| `city-wide.webp` | wide dusk view of the City | `tools/render/city_wide.py` |
+| `vera.jpg` | crop of a real in-game frame (`adla/Recordings/PlayPreview/play_00_02.1s.png`, crop 864x1080 at x=528) | ffmpeg |
+| `../og.jpg` | share image, screenshot of the hero at 1200x630 | browser screenshot |
+
+Re-render after the art changes (needs Blender 4.2+ on macOS path below; the scripts never save the source file):
+```
+B=/Applications/Blender.app/Contents/MacOS/blender
+CITY=~/Documents/Github/adla_environments/City/City.blend
+for s in island portraits city_wide; do $B -b $CITY --python tools/render/$s.py -- assets/art 1.0; done
+```
 
 ## Contact form (keeps the email private)
 The form posts to [Web3Forms](https://web3forms.com), which forwards messages to your inbox. The page only contains an access key, never the email address.
