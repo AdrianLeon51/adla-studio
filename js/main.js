@@ -70,8 +70,8 @@ const CONFIG = {
   onScroll();
 
   // Pointer / tilt parallax on the hero island (translate only)
-  if (!reduce) {
-    const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".hero");
+  if (!reduce && hero) {
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
     const tick = () => {
       x += (tx - x) * 0.08; y += (ty - y) * 0.08;
@@ -92,6 +92,7 @@ const CONFIG = {
 
   // Contact form (Web3Forms relay: the recipient address never appears on the page)
   const form = document.getElementById("contact-form");
+  if (!form) return;
   const status = form.querySelector(".status");
   const send = form.querySelector(".send");
   const say = (msg, cls) => { status.textContent = msg; status.className = "status " + (cls || ""); };
