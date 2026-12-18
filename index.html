@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ADLA Studio</title>
+<meta name="description" content="ADLA Studio makes educational games that are games first. Our first game, Vera, is in development.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ADLA Studio">
+<meta property="og:description" content="Learning you play through. Our first game, Vera, is in development.">
+<meta property="og:image" content="https://adrianleon51.github.io/adla-studio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/vera-hero.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Fixed light field behind every section -->
+<div class="field" aria-hidden="true">
+  <div class="orb orb-cyan"></div>
+  <div class="orb orb-violet"></div>
+  <div class="orb orb-orange"></div>
+  <div class="disc disc-a"></div>
+  <div class="disc disc-b"></div>
+  <div class="disc disc-c"></div>
+</div>
+
+<nav class="dots" aria-label="Sections">
+  <button type="button" data-go="0" aria-label="Start" aria-current="true"></button>
+  <button type="button" data-go="1" aria-label="Vera"></button>
+  <button type="button" data-go="2" aria-label="Studio and contact"></button>
+</nav>
+
+<main id="scroller" tabindex="-1">
+
+  <!-- 1. Start -->
+  <section class="screen hero" id="start" aria-label="ADLA Studio">
+    <div class="hero-stack">
+      <div class="glass hero-panel rise">
+        <p class="wordmark"><span class="wm-big">ADLA</span><span class="wm-small">STUDIO</span></p>
+        <p class="hero-line">Learning you play through.</p>
+      </div>
+      <button type="button" class="glass cue rise" data-go="1" aria-label="Scroll to Vera">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. Vera -->
+  <section class="screen vera" id="vera" aria-labelledby="vera-title">
+    <div class="vera-backdrop" aria-hidden="true"></div>
+    <div class="wrap vera-grid">
+      <div class="vera-copy">
+        <p class="eyebrow rise">First game</p>
+        <h2 id="vera-title" class="rise"><span data-game-name>Vera</span></h2>
+        <p class="tagline rise">Play. Speak. Learn.</p>
+        <p class="lede rise">A story-driven 3D game where you learn a language by living it, and understand what people mean before you ever need a translation.</p>
+        <ul class="tiles">
+          <li class="glass tile rise"><span class="tile-n">1</span><div><h3>Meaning before translation</h3><p>Work out what's meant from context, not a word list.</p></div></li>
+          <li class="glass tile rise"><span class="tile-n">2</span><div><h3>Characters speak with their whole body</h3><p>Gestures, glances and objects carry the message.</p></div></li>
+          <li class="glass tile rise"><span class="tile-n">3</span><div><h3>You speak back</h3><p>What you say changes what happens next.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="vera-visual rise">
+        <div class="window">
+          <img src="assets/vera-hero.jpg" width="1600" height="900" alt="Vera, a hooded character with a softly glowing cyan face and a halo ring, raising a hand in greeting inside a hall" decoding="async">
+        </div>
+        <div class="glass chip chip-status"><span class="pulse" aria-hidden="true"></span>In development</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Studio + contact -->
+  <section class="screen studio" id="studio" aria-labelledby="studio-title">
+    <div class="wrap studio-grid">
+      <div class="studio-copy">
+        <p class="eyebrow rise">The studio</p>
+        <h2 id="studio-title" class="rise">Games that teach by being games.</h2>
+        <p class="lede rise">We make educational games where the learning is the gameplay, not a reward bolted on afterwards.</p>
+        <p class="people rise">Adrian Leon <span aria-hidden="true">&amp;</span><span class="sr-only">and</span> Damla Celik</p>
+      </div>
+
+      <form class="glass form rise" id="contact" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <!-- Set your Web3Forms access key here (public by design; it does not reveal any email). See README. -->
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+        <input type="hidden" name="subject" value="Message from the ADLA Studio website">
+        <input type="hidden" name="from_name" value="ADLA Studio website">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <h3>Say hello</h3>
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button type="submit" class="send">Send message</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="foot">&copy; 2026 ADLA Studio</p>
+  </section>
+
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
