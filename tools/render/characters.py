@@ -22,11 +22,12 @@ if who == "vera":
     for o in bpy.data.objects:
         if o.name in skip: o.hide_render = True
     P = "mixamorig:"
-    TURN = +22                                        # degrees toward screen-right (toward the page centre)
-    # rest pose is a T-pose. Her right arm (screen left): hand to chest; her left arm (screen right): a small wave.
+    TURN = +15                                        # degrees toward screen-right (toward the page centre)
+    # rest pose is a relaxed A-pose. Her right arm (screen left): hand resting on the chest; her left arm (screen right):
+    # a small, shy wave. Hesitant but friendly, as in the scene notes.
     steps = [
-        ("rot", P + "LeftArm", "T", -30), ("rot", P + "LeftForeArm", "T", 110),
-        ("rot", P + "RightArm", "T", 72), ("rot", P + "RightForeArm", "R", -100), ("rot", P + "RightForeArm", "U", 30),
+        ("rot", P + "RightArm", "T", 20), ("rot", P + "RightForeArm", "R", -90), ("rot", P + "RightForeArm", "U", 45),
+        ("rot", P + "LeftArm", "T", -15), ("rot", P + "LeftForeArm", "T", 125),
     ]
     mesh_names = [o.name for o in bpy.data.objects if o.type == "MESH" and not o.hide_render]
 else:
@@ -36,9 +37,9 @@ else:
         if o.type in ("MESH", "ARMATURE", "FONT"): o.hide_render = True
     for n in ("Taro_Armature", "Taro_Mesh"): bpy.data.objects[n].hide_render = False
     TURN = -22                                        # toward screen-left (toward the page centre)
-    # rest pose is a T-pose. His right arm (screen left, toward the page centre) presents; the other hangs relaxed.
+    # rest pose is a T-pose. His right arm (screen left, toward the page centre) waves hello; the other hangs relaxed.
     steps = [
-        ("rot", "RightArm", "T", -30), ("rot", "RightForeArm", "T", -5),
+        ("rot", "RightArm", "T", -20), ("rot", "RightForeArm", "T", -95),
         ("rot", "LeftArm", "T", -62), ("rot", "LeftForeArm", "R", -35),
         ("move", "HipsCtrl", -0.2, -0.05, 0), ("rot", "Spine", "T", -6), ("rot", "Head", "T", 8),
     ]

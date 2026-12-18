@@ -105,9 +105,9 @@ mark.m2.lit { background: var(--mint); }
 .cast { position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--figh) * -0.115); height: var(--figh); pointer-events: none; }   /* spills into the sections above and below */
 .fig { position: absolute; top: 0; margin: 0; height: 100%; translate: 0 calc((0.5 - var(--vp)) * 40px); }
 .fig img { height: 100%; width: auto; max-width: none; }
-.fig-vera { left: -11vw; }
-.fig-taro { right: -6vw; }
-.name { position: absolute; bottom: 20px; left: 50%; translate: -50% 0; white-space: nowrap; padding: 8px 18px; border-radius: 999px; color: var(--ink); font-size: 16px; font-weight: 500; }
+.fig-vera { left: -8vw; }
+.fig-taro { right: -1vw; }
+.name { position: absolute; bottom: -8px; left: 50%; translate: -50% 0; white-space: nowrap; padding: 8px 18px; border-radius: 999px; color: var(--ink); font-size: 16px; font-weight: 500; }
 
 /* ---------- 4. World ---------- */
 .world { padding-block: var(--gap); }
