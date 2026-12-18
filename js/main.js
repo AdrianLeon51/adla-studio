@@ -44,6 +44,7 @@ const CONFIG = {
 
   // Scroll-linked effects (one rAF-throttled handler)
   const world = document.querySelector(".world-shot");
+  const veraSec = document.getElementById("vera");
   let ticking = false;
   const onScroll = () => {
     const vh = innerHeight;
@@ -53,6 +54,10 @@ const CONFIG = {
       const n = Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("on", reduce || i < n));
       marks.forEach((m) => m.classList.toggle("lit", reduce || [...m.querySelectorAll(".w")].every((w) => w.classList.contains("on"))));
+    }
+    if (veraSec && !reduce) {
+      const r = veraSec.getBoundingClientRect();
+      root.style.setProperty("--vp", clamp01((vh - r.top) / (r.height + vh)).toFixed(3));
     }
     if (world && !reduce) {
       const r = world.getBoundingClientRect();

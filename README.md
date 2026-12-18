@@ -14,16 +14,17 @@ Static site (no build, no dependencies) for GitHub Pages. White page, soft Vera 
 | File | What | How it was made |
 | --- | --- | --- |
 | `island.webp`, `frags.webp` | hero island (City cut into a floating island) and its floating rocks, same canvas so they parallax separately | `tools/render/island.py` |
-| `taro.webp` | Taro portrait, transparent | `tools/render/portraits.py` |
+| `vera.webp`, `taro.webp` | the two characters, posed, transparent, tight to the silhouette | `tools/render/characters.py` + `pose.py` (Vera from `adla/tools/blender/vera_hood_work.blend`, Taro from `City.blend`) |
 | `city-wide.webp` | wide dusk view of the City | `tools/render/city_wide.py` |
-| `vera.jpg` | crop of a real in-game frame (`adla/Recordings/PlayPreview/play_00_02.1s.png`, crop 864x1080 at x=528) | ffmpeg |
 | `../og.jpg` | share image, screenshot of the hero at 1200x630 | browser screenshot |
 
 Re-render after the art changes (needs Blender 4.2+ on macOS path below; the scripts never save the source file):
 ```
 B=/Applications/Blender.app/Contents/MacOS/blender
 CITY=~/Documents/Github/adla_environments/City/City.blend
-for s in island portraits city_wide; do $B -b $CITY --python tools/render/$s.py -- assets/art 1.0; done
+for s in island city_wide; do $B -b $CITY --python tools/render/$s.py -- assets/art 1.0; done
+$B -b $CITY --python tools/render/characters.py -- assets/art 1.0 taro
+$B -b ~/Documents/Github/adla/tools/blender/vera_hood_work.blend --python tools/render/characters.py -- assets/art 1.0 vera
 ```
 
 ## Contact form (keeps the email private)
