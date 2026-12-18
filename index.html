@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ADLA Studio</title>
 <meta name="description" content="ADLA Studio makes educational games that are games first. Our first game, Vera, is in development.">
-<meta name="theme-color" content="#070b17">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ADLA Studio">
 <meta property="og:description" content="Learning you play through. Our first game, Vera, is in development.">
@@ -19,64 +19,54 @@
 <body>
 
 <header class="top">
-  <a class="mono" href="#top" aria-label="ADLA Studio, back to top">ADLA</a>
+  <a class="mark" href="#top" aria-label="ADLA Studio, back to top">ADLA Studio</a>
   <nav class="links" aria-label="Sections">
-    <a href="#vera">Vera</a>
+    <a href="#vera"><span data-game-name>Vera</span></a>
     <a href="#world">World</a>
     <a href="#about">Studio</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <a class="pill" href="#talk">Let&rsquo;s talk</a>
 </header>
 
 <main id="top">
 
   <!-- 1. Hero -->
-  <section class="hero" aria-label="ADLA Studio">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <h1 class="hero-title rise">ADLA<br>Studio</h1>
-
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-art" aria-hidden="true">
       <div class="layer layer-frags"><div class="float f2"><img src="assets/art/frags.webp" alt="" width="2400" height="2000" decoding="async"></div></div>
       <div class="layer layer-island"><div class="float f1"><img src="assets/art/island.webp" alt="" width="2400" height="2000" fetchpriority="high"></div></div>
     </div>
     <p class="sr-only">A floating low-poly island city from our first game.</p>
-
-    <p class="hero-copy rise">We make educational games that are games first. <em>Learning you play through.</em></p>
-
-    <div class="hero-foot">
-      <p class="rise"><span class="dot" aria-hidden="true"></span>First game: <span data-game-name>Vera</span>, in development</p>
-      <a class="cue rise" href="#about">Scroll <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-    </div>
+    <h1 id="hero-title" class="rise">Educational games that are games first.</h1>
+    <p class="sub rise">Learning you play through.</p>
+    <a class="cue" href="#about" aria-label="Scroll down"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   </section>
 
   <!-- 2. Statement -->
   <section class="about" id="about" aria-label="About the studio">
-    <p class="tag rise">About</p>
-    <p class="statement" id="statement">ADLA Studio makes educational games that are <em>games first</em>. Nothing gamified, nothing disguised as a lesson. Just worlds where <em>learning is the gameplay</em>.</p>
+    <p class="statement" id="statement">ADLA Studio makes educational games where <mark class="m1">learning is the gameplay</mark>. Nothing gamified, nothing disguised as a lesson. Just <mark class="m2">games first</mark>.</p>
   </section>
 
-  <!-- 3. Vera and company -->
+  <!-- 3. Vera -->
   <section class="vera" id="vera" aria-labelledby="vera-title">
-    <div class="vera-intro">
-      <p class="tag rise">First game</p>
-      <h2 id="vera-title" class="rise"><span data-game-name>Vera</span></h2>
-      <p class="tagline rise">Play. Speak. Learn.</p>
-      <p class="lede rise">A story-driven 3D game where you learn a language by living it, and understand what people mean before you ever need a translation.</p>
-      <ol class="ideas">
-        <li class="rise"><span>01</span>Meaning before translation</li>
-        <li class="rise"><span>02</span>Characters speak with their whole body</li>
-        <li class="rise"><span>03</span>You speak back</li>
-      </ol>
-      <p class="chip rise"><span class="dot" aria-hidden="true"></span>In development</p>
-    </div>
+    <p class="chip rise"><span class="dot" aria-hidden="true"></span>First game &middot; In development</p>
+    <h2 id="vera-title" class="rise"><span data-game-name>Vera</span></h2>
+    <p class="trio rise"><span class="pill p1">Play.</span> <span class="pill p2">Speak.</span> <span class="pill p3">Learn.</span></p>
+    <p class="lede rise">A story-driven 3D game where you learn a language by living it, and understand what people mean before you ever need a translation.</p>
 
-    <div class="cards">
-      <article class="card c1 rise">
-        <div class="shot shot-vera"><img src="assets/art/vera.jpg" width="800" height="1000" alt="Vera, a hooded character with a softly glowing cyan face and a halo ring, raising a hand in greeting" loading="lazy" decoding="async"></div>
+    <ol class="ideas">
+      <li class="rise"><span class="n n1">1</span><h3>Meaning before translation</h3><p>Work out what&rsquo;s meant from context, not from a word list.</p></li>
+      <li class="rise"><span class="n n2">2</span><h3>Characters speak with their whole body</h3><p>Gestures, glances and objects carry the message.</p></li>
+      <li class="rise"><span class="n n3">3</span><h3>You speak back</h3><p>What you say changes what happens next.</p></li>
+    </ol>
+
+    <div class="duo">
+      <article class="tile t-ice rise">
+        <div class="shot"><img src="assets/art/vera.jpg" width="800" height="1000" alt="Vera, a hooded character with a softly glowing cyan face and a halo ring, raising a hand in greeting" loading="lazy" decoding="async"></div>
         <h3><span data-game-name>Vera</span></h3>
         <p>The character you play.</p>
       </article>
-      <article class="card c2 rise">
+      <article class="tile t-lilac rise">
         <div class="shot shot-taro"><img src="assets/art/taro.webp" width="1200" height="1500" alt="Taro, a smiling guide in a blue cap and uniform with a glowing cyan circuit over one eye" loading="lazy" decoding="async"></div>
         <h3>Taro</h3>
         <p>A guide who speaks with the whole body.</p>
@@ -86,49 +76,40 @@
 
   <!-- 4. World -->
   <section class="world" id="world" aria-labelledby="world-title">
-    <div class="world-head">
-      <div>
-        <p class="tag rise">The world</p>
-        <h2 id="world-title" class="rise">A city that teaches.</h2>
-      </div>
-      <p class="lede rise">Every street, market and rooftop is built to be read. The space around you carries as much meaning as the words.</p>
-    </div>
+    <h2 id="world-title" class="rise">A city that teaches.</h2>
+    <p class="lede rise">Every street, market and rooftop is built to be read. The space around you carries as much meaning as the words.</p>
     <div class="world-shot rise">
-      <img src="assets/art/city-wide.webp" width="2600" height="1100" alt="A wide view of a low-poly solarpunk city at dusk: domed halls, mushroom-shaped garden towers, canals and tall spires under a warm orange sky" loading="lazy" decoding="async">
+      <img src="assets/art/city-wide.webp" width="2600" height="1100" alt="A wide view of a low-poly solarpunk city in daylight: domed halls, mushroom-shaped garden towers, canals and tall spires" loading="lazy" decoding="async">
     </div>
   </section>
 
-  <!-- 5. Let's talk -->
-  <section class="talk" id="talk" aria-labelledby="talk-title">
-    <h2 id="talk-title" class="giant rise">Let&rsquo;s talk</h2>
-    <div class="talk-grid">
-      <div class="talk-copy">
-        <p class="lede rise">Questions, ideas, or just curious about <span data-game-name>Vera</span>? Write to us.</p>
-        <p class="people rise">Adrian Leon <span aria-hidden="true">&amp;</span><span class="sr-only">and</span> Damla Celik</p>
-      </div>
+  <!-- 5. Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="rise">Say hello.</h2>
+    <p class="lede rise">Questions, ideas, or just curious about <span data-game-name>Vera</span>? Write to us.</p>
 
-      <form class="form rise" id="contact" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <!-- Set your Web3Forms access key here (public by design; it does not reveal any email). See README. -->
-        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
-        <input type="hidden" name="subject" value="Message from the ADLA Studio website">
-        <input type="hidden" name="from_name" value="ADLA Studio website">
-        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form class="form rise" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- Set your Web3Forms access key here (public by design; it does not reveal any email). See README. -->
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+      <input type="hidden" name="subject" value="Message from the ADLA Studio website">
+      <input type="hidden" name="from_name" value="ADLA Studio website">
+      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <label>Name<input type="text" name="name" autocomplete="name" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <label>Message<textarea name="message" rows="4" required></textarea></label>
-        <button type="submit" class="send">Send message</button>
-        <p class="status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
+      <label>Name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <button type="submit" class="send">Send message</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
 
-    <footer class="foot">
-      <p>&copy; 2026 ADLA Studio</p>
-      <a href="#top">Back to top</a>
-    </footer>
+    <p class="people rise">Adrian Leon <span aria-hidden="true">&amp;</span><span class="sr-only">and</span> Damla Celik</p>
   </section>
 
 </main>
+
+<footer class="foot">
+  <p>&copy; 2026 ADLA Studio</p>
+</footer>
 
 <script src="js/main.js"></script>
 </body>

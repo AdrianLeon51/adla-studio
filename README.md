@@ -1,11 +1,14 @@
 # ADLA Studio website
 
-Static site (no build, no dependencies) for GitHub Pages. Ink-navy, peach accent, Jost italic display type, floating low-poly art from the game. **No borders, outlines or hairlines anywhere**: depth comes from layering, tint, soft shadow and parallax.
+Static site (no build, no dependencies) for GitHub Pages. White page, soft Vera palette (Ice, PeachLight, Lilac, Mint, Orange for the one button), Jost upright type, low-poly art from the game.
+
+**Rule: one flat background colour, solid fills only.** No gradients, shadows, glows, fades on buttons, borders or hairlines. (The only outline is the keyboard focus ring.) Render sky and rock colours are single flat colours too.
 
 ## Edit
 - Copy: `index.html`. Styling: `css/style.css`. Behaviour: `js/main.js`.
 - **Rename the game:** change `GAME_NAME` in `js/main.js`, then the `<title>`, `description` and `og:` tags and the Vera card `alt` text in `index.html`.
-- Fonts: Jost (SIL OFL, see `assets/fonts/LICENSE-Jost-OFL.txt`), self-hosted.
+- Fonts: Jost 400/500 (SIL OFL, see `assets/fonts/LICENSE-Jost-OFL.txt`), self-hosted.
+- Palette tokens are at the top of `css/style.css` (from `adla_environments/City/palette.json`).
 
 ## Art (`assets/art/`)
 | File | What | How it was made |

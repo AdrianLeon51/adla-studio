@@ -12,17 +12,18 @@ const CONFIG = {
   document.querySelectorAll("[data-game-name]").forEach((el) => (el.textContent = CONFIG.GAME_NAME));
 
   // Staggered reveal on enter
-  document.querySelectorAll("section, .vera-intro, .cards, .talk-grid, .world-head").forEach((group) => {
-    group.querySelectorAll(":scope > .rise, :scope > * > .rise").forEach((el, i) => el.style.setProperty("--i", i % 6));
+  document.querySelectorAll("section").forEach((sec) => {
+    sec.querySelectorAll(".rise").forEach((el, i) => el.style.setProperty("--i", i % 5));
   });
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
   document.querySelectorAll(".rise").forEach((el) => io.observe(el));
 
-  // Statement: words light up as you scroll through it
+  // Statement: words change colour as you scroll through it (solid colours, no gradient)
   const statement = document.getElementById("statement");
   let words = [];
+  const marks = statement ? [...statement.querySelectorAll("mark")] : [];
   if (statement) {
     const wrap = (node) => {
       [...node.childNodes].forEach((n) => {
@@ -42,22 +43,16 @@ const CONFIG = {
   }
 
   // Scroll-linked effects (one rAF-throttled handler)
-  const vera = document.getElementById("vera");
   const world = document.querySelector(".world-shot");
   let ticking = false;
   const onScroll = () => {
-    const vh = innerHeight, y = scrollY;
-    root.style.setProperty("--sy", y.toFixed(0));
+    const vh = innerHeight;
     if (words.length) {
       const r = statement.getBoundingClientRect();
-      const p = clamp01((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+      const p = clamp01((vh * 0.85 - r.top) / (r.height + vh * 0.3));
       const n = Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("on", reduce || i < n));
-    }
-    if (vera && !reduce) {
-      const r = vera.getBoundingClientRect();
-      const p = clamp01((vh - r.top) / (r.height + vh));
-      root.style.setProperty("--shift", ((0.5 - p) * 140).toFixed(1) + "px");
+      marks.forEach((m) => m.classList.toggle("lit", reduce || [...m.querySelectorAll(".w")].every((w) => w.classList.contains("on"))));
     }
     if (world && !reduce) {
       const r = world.getBoundingClientRect();
@@ -69,7 +64,7 @@ const CONFIG = {
   addEventListener("resize", onScroll);
   onScroll();
 
-  // Pointer / tilt parallax on the hero
+  // Pointer / tilt parallax on the hero island (translate only)
   if (!reduce) {
     const hero = document.querySelector(".hero");
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
@@ -91,7 +86,7 @@ const CONFIG = {
   }
 
   // Contact form (Web3Forms relay: the recipient address never appears on the page)
-  const form = document.getElementById("contact");
+  const form = document.getElementById("contact-form");
   const status = form.querySelector(".status");
   const send = form.querySelector(".send");
   const say = (msg, cls) => { status.textContent = msg; status.className = "status " + (cls || ""); };

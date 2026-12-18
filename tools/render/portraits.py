@@ -9,8 +9,8 @@ for o in bpy.data.objects:
 for n in ("Taro_Armature", "Taro_Mesh"): bpy.data.objects[n].hide_render = False
 tgt = (1.5, 6.8, 30.85)
 setup_render(1200, 1500, scale, samples=64)
-world((0.12, 0.16, 0.34), 2.2)
-sun((58, 0, 35), 6.5, (1.0, 0.88, 0.76), "KEY")
-area((-3.5, 2.5, 32.5), tgt, 600, (0.3, 0.9, 1.0), 4, "RIM")          # cyan rim from behind
+world((0.9, 0.95, 1.0), 1.1)                                   # bright daylight ambient
+sun((58, 0, 35), 3.2, (1.0, 0.93, 0.84), "KEY")
+sun((70, 0, -150), 0.9, (0.8, 0.88, 1.0), "FILL")
 cam = camera((2.97, 10.09, 31.0), tgt, lens=62)                 # slight three-quarter
 render(os.path.join(out, "taro.webp"))
